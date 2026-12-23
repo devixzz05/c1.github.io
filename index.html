@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZARA | Women's Fashion</title>
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #171717;
+  --background-color: #FAF9F6;
+  --accent-color: #9F1239;
+  --text-color: #292524;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background-color); color: var(--text-color); font-family: var(--body-font); line-height: 1.6; }
+h1,h2,h3 { font-family: var(--heading-font); }
+a { color: inherit; text-decoration: none; }
+header { position: sticky; top: 0; z-index: 10; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.nav-wrap { max-width: 1150px; margin: auto; padding: 15px 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.logo { font: bold 1.8rem var(--heading-font); letter-spacing: .18em; color: var(--main-color); }
+nav { display: flex; flex-wrap: wrap; gap: 19px; }
+nav a { font-size: .88rem; font-weight: bold; }
+nav a:hover { color: var(--accent-color); }
+.menu-toggle { display: none; background: transparent; border: 0; font-size: 1.5rem; }
+.container { width: min(1100px, 90%); margin: auto; }
+section { padding: 72px 0; }
+.section-title { text-align: center; color: var(--main-color); font-size: 2rem; margin: 0 0 12px; }
+.section-intro { text-align: center; max-width: 680px; margin: 0 auto 32px; }
+.hero { min-height: 510px; display: grid; place-items: center; text-align: center; color: white; padding: 65px 20px; background: linear-gradient(120deg, rgba(23,23,23,.9), rgba(100,20,45,.78)); }
+.hero small { letter-spacing: .28em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); line-height: 1.08; max-width: 850px; margin: 18px auto; }
+.hero p { font-size: 1.08rem; margin-bottom: 28px; }
+.btn { display: inline-block; border: 0; border-radius: var(--corner); background: var(--accent-color); color: white; padding: 13px 23px; font: bold 1rem var(--body-font); cursor: pointer; transition: transform var(--hover-time), opacity var(--hover-time); }
+.btn:hover { transform: translateY(-3px); opacity: .92; }
+.about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; }
+.about-art { min-height: 260px; display: grid; place-items: center; background: #E7DED9; border-radius: var(--corner); font-size: 7rem; }
+.featured { background: #21191B; color: white; text-align: center; border-radius: var(--corner); padding: 35px 20px; }
+.featured h2 { margin: 0 0 8px; }
+.featured strong { display: block; color: #FBCFE8; font-size: 1.6rem; margin: 8px; }
+.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 26px 0; }
+.filter-btn { border: 1px solid var(--main-color); border-radius: 999px; padding: 9px 18px; background: white; color: var(--main-color); cursor: pointer; font-weight: bold; }
+.filter-btn.active,.filter-btn:hover { background: var(--main-color); color: white; }
+.product-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.product-card { background: white; border-radius: var(--corner); padding: 24px 18px; text-align: center; box-shadow: 0 5px 18px rgba(0,0,0,.06); transition: transform var(--hover-time), box-shadow var(--hover-time); }
+.product-card:hover { transform: translateY(var(--hover-lift)); box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+.product-emoji { font-size: 3.5rem; background: #F3E9E8; border-radius: var(--corner); padding: 18px; }
+.product-card h3 { color: var(--main-color); margin: 12px 0 4px; }
+.price { color: var(--accent-color); font-weight: bold; font-size: 1.1rem; }
+.tag { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: #FCE7F3; color: #831843; font-size: .78rem; }
+.offer-strip { text-align: center; padding: 30px 20px; border: 1px solid #E7C8D2; border-radius: var(--corner); background: #FFF1F5; }
+.why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; text-align: center; }
+.why-item,.hours-box,.contact-box { background: white; border-radius: var(--corner); padding: 25px 20px; box-shadow: 0 5px 18px rgba(0,0,0,.05); }
+.why-item span { font-size: 2.2rem; }
+.hours-box,.contact-box { max-width: 700px; margin: auto; text-align: center; }
+.status { display: inline-block; padding: 7px 14px; border-radius: 999px; font-weight: bold; }
+.open { color: #166534; background: #DCFCE7; }
+.closed { color: #991B1B; background: #FEE2E2; }
+details { background: white; border-radius: var(--corner); padding: 17px 20px; margin: 12px auto; max-width: 800px; }
+summary { cursor: pointer; color: var(--main-color); font-weight: bold; }
+footer { background: var(--main-color); color: white; text-align: center; padding: 25px 15px; }
+footer p { margin: 4px; }
+.reveal { opacity: 0; transform: translateY(var(--fade-distance)); transition: opacity var(--fade-time), transform var(--fade-time); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 760px) {
+  .menu-toggle { display: block; }
+  nav { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 18px 6%; background: white; flex-direction: column; gap: 14px; }
+  nav.show { display: flex; }
+  .about-grid,.why-grid { grid-template-columns: 1fr; }
+  .product-grid { grid-template-columns: repeat(2,1fr); }
+  section { padding: 55px 0; }
+}
+@media (max-width: 480px) { .product-grid { grid-template-columns: 1fr; } .hero { min-height: 430px; } .section-title { font-size: 1.7rem; } }
+</style>
+</head>
+<body>
+<!-- HEADER SECTION -->
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#home">ZARA</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#featured">Featured</a><a href="#collections">Collections</a><a href="#offers">Offers</a><a href="#hours">Hours</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div>
+    <small>Women's Fashion Collection</small>
+    <h1>Discover Your Style, Define Your Elegance</h1>
+    <p>Explore timeless looks and everyday fashion for every occasion.</p>
+    <a class="btn" href="#collections">Explore Collection</a>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="reveal">
+  <div class="container about-grid">
+    <div>
+      <h2 class="section-title" style="text-align:left">About ZARA</h2>
+      <p>Welcome to our women's fashion store concept. Explore a collection of clothing styles for everyday wear, celebrations and special occasions.</p>
+      <p>Find pieces that help you express your own style with confidence.</p>
+    </div>
+    <div class="about-art" aria-label="Fashion dress emoji">👗</div>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTION SECTION -->
+<section id="featured" class="reveal">
+  <div class="container">
+    <div class="featured">
+      <h2>✨ Featured Collection</h2>
+      <p>Fresh styles for your wardrobe</p>
+      <strong>Explore. Style. Shine.</strong>
+      <p>Find your next favourite look in our collections.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WOMEN'S COLLECTIONS SECTION -->
+<section id="collections" class="reveal">
+  <div class="container">
+    <h2 class="section-title">Women's Collections</h2>
+    <p class="section-intro">Explore clothing options for casual days, parties and more.</p>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="casual">Casual</button>
+      <button class="filter-btn" data-filter="party">Party Wear</button>
+    </div>
+    <div class="product-grid">
+      <article class="product-card" data-type="casual"><div class="product-emoji">👚</div><h3>Casual Wear</h3><div class="price">Rs. 999</div><span class="tag">Casual</span></article>
+      <article class="product-card" data-type="party"><div class="product-emoji">👗</div><h3>Party Wear</h3><div class="price">Rs. 2499</div><span class="tag">Party Wear</span></article>
+      <article class="product-card" data-type="party"><div class="product-emoji">💃</div><h3>Western Dresses</h3><div class="price">Rs. 1999</div><span class="tag">Party Wear</span></article>
+      <article class="product-card" data-type="casual"><div class="product-emoji">🥻</div><h3>Traditional Wear</h3><div class="price">Rs. 1499</div><span class="tag">Casual</span></article>
+      <article class="product-card" data-type="casual"><div class="product-emoji">👕</div><h3>Tops &amp; Shirts</h3><div class="price">Rs. 799</div><span class="tag">Casual</span></article>
+      <article class="product-card" data-type="casual"><div class="product-emoji">👖</div><h3>Jeans &amp; Trousers</h3><div class="price">Rs. 1299</div><span class="tag">Casual</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL OFFERS SECTION -->
+<section id="offers" class="reveal">
+  <div class="container">
+    <div class="offer-strip">
+      <h2>🎉 Special Offer</h2>
+      <p>Buy 2 items and get <strong>10% off</strong>.</p>
+      <p><small>Offer details: Add details here.</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US SECTION -->
+<section class="reveal">
+  <div class="container">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <p class="section-intro">A fashion destination to explore different looks and styles.</p>
+    <div class="why-grid">
+      <div class="why-item"><span>👗</span><h3>Style Choices</h3><p>Explore different clothing collections.</p></div>
+      <div class="why-item"><span>✨</span><h3>For Every Occasion</h3><p>Discover looks for everyday and special days.</p></div>
+      <div class="why-item"><span>🖤</span><h3>Your Own Style</h3><p>Choose outfits that express your personality.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPENING HOURS SECTION -->
+<section id="hours" class="reveal">
+  <div class="container">
+    <h2 class="section-title">Opening Hours</h2>
+    <div class="hours-box">
+      <p><strong>Every day:</strong> 10:00 AM – 9:00 PM</p>
+      <div id="shopStatus" class="status">Checking status...</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="faqs" class="reveal">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-intro">Here are a few helpful details.</p>
+    <details><summary>What are the store opening hours?</summary><p>We are open every day from 10:00 AM to 9:00 PM.</p></details>
+    <details><summary>Where can I see the clothing prices?</summary><p>Prices are displayed on each collection card in the Collections section.</p></details>
+    <details><summary>How can I contact the store?</summary><p>Add details here.</p></details>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="reveal">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-box">
+      <p>We look forward to welcoming you.</p>
+      <p><strong>Address:</strong> Add details here</p>
+      <p><strong>Phone:</strong> Add details here</p>
+      <p><strong>Email:</strong> Add details here</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <p><strong>ZARA – Women's Fashion</strong></p>
+  <p>Discover Your Style, Define Your Elegance.</p>
+  <p>© 2026 ZARA. Sample imaginary shop website.</p>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const OPEN_HOUR = 10;
+const CLOSE_HOUR = 21;
+const FIRST_FILTER = "all";
+
+// Mobile navigation
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.getElementById("mainNav");
+menuToggle.addEventListener("click", () => {
+  const opened = mainNav.classList.toggle("show");
+  menuToggle.setAttribute("aria-expanded", String(opened));
+});
+mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  mainNav.classList.remove("show");
+  menuToggle.setAttribute("aria-expanded", "false");
+}));
+
+// Collection filters
+const filterButtons = document.querySelectorAll(".filter-btn");
+const productCards = document.querySelectorAll(".product-card");
+function applyFilter(filter) {
+  filterButtons.forEach(button => button.classList.toggle("active", button.dataset.filter === filter));
+  productCards.forEach(card => { card.hidden = filter !== "all" && card.dataset.type !== filter; });
+}
+filterButtons.forEach(button => button.addEventListener("click", () => applyFilter(button.dataset.filter)));
+applyFilter(FIRST_FILTER);
+
+// Current-time shop status, based on the visitor's local time
+function updateShopStatus() {
+  const now = new Date();
+  const hour = now.getHours() + now.getMinutes() / 60;
+  const isOpen = hour >= OPEN_HOUR && hour < CLOSE_HOUR;
+  const status = document.getElementById("shopStatus");
+  status.textContent = isOpen ? "● Open now" : "● Closed";
+  status.className = "status " + (isOpen ? "open" : "closed");
+}
+updateShopStatus();
+setInterval(updateShopStatus, 60000);
+
+// Fade sections into view on scroll
+const revealItems = document.querySelectorAll(".reveal");
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio >= FADE_START) {
+      entry.target.classList.add("visible");
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: FADE_START });
+revealItems.forEach(item => observer.observe(item));
+</script>
+</body>
+</html>
